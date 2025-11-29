@@ -1,9 +1,24 @@
-// cart.page.ts - Updated to use checkout page
+// cart.page.ts - Fixed with DatabaseService integration
 import { Component, OnInit } from '@angular/core';
 import { Router, NavigationExtras } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
-import { CartService, CartItem } from '../services/cart.service';
+import { DatabaseService } from '../services/database.service';
 import { NotificationService } from '../services/notification.service';
+
+interface CartItem {
+  cart_id: number;
+  quantity: number;
+  product: {
+    id: number;
+    name: string;
+    price: number;
+    image: string;
+    description: string;
+    stock: number;
+    category: string;
+    rating: number;
+  };
+}
 
 @Component({
   selector: 'app-cart',
@@ -16,7 +31,7 @@ export class CartPage implements OnInit {
 
   constructor(
     private router: Router,
-    private cartService: CartService,
+    private databaseService: DatabaseService,
     private notificationService: NotificationService,
     private alertController: AlertController,
     private toastController: ToastController
@@ -30,8 +45,27 @@ export class CartPage implements OnInit {
     this.loadCart();
   }
 
-  loadCart() {
-    this.cartItems = this.cartService.getCartItems();
+  async loadCart() {
+    try {
+      const items = await this.databaseService.getCartItems();
+      this.cartItems = items.map(item => ({
+        cart_id: item.cart_id,
+        quantity: item.quantity,
+        product: {
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          image: item.image,
+          description: item.description,
+          stock: item.stock,
+          category: item.category,
+          rating: item.rating
+        }
+      }));
+    } catch (error) {
+      console.error('Error loading cart:', error);
+      this.showToast('Error loading cart', 'danger');
+    }
   }
 
   navigateTo(page: string) {
@@ -42,20 +76,31 @@ export class CartPage implements OnInit {
     this.router.navigate(['/products']);
   }
 
-  updateQuantity(item: CartItem, delta: number) {
+  async updateQuantity(item: CartItem, delta: number) {
     const newQuantity = item.quantity + delta;
-    if (newQuantity >= 1 && item.product.id !== undefined) {
-      this.cartService.updateQuantity(item.product.id, newQuantity);
-      this.loadCart();
+    
+    if (newQuantity < 1) {
+      this.removeItem(item);
+      return;
+    }
+
+    if (newQuantity > item.product.stock) {
+      this.showToast(`Only ${item.product.stock} items available in stock`, 'warning');
+      return;
+    }
+
+    try {
+      const success = await this.databaseService.updateCartQuantity(item.cart_id, newQuantity);
+      if (success) {
+        await this.loadCart();
+      }
+    } catch (error) {
+      console.error('Error updating quantity:', error);
+      this.showToast('Error updating quantity', 'danger');
     }
   }
 
   async removeItem(item: CartItem) {
-    if (item.product.id === undefined) {
-      this.showToast('Cannot remove item', 'danger');
-      return;
-    }
-
     const alert = await this.alertController.create({
       header: 'Remove Item',
       message: `Remove ${item.product.name} from cart?`,
@@ -66,11 +111,16 @@ export class CartPage implements OnInit {
         },
         {
           text: 'Remove',
-          handler: () => {
-            if (item.product.id !== undefined) {
-              this.cartService.removeFromCart(item.product.id);
-              this.loadCart();
-              this.showToast('Item removed from cart');
+          handler: async () => {
+            try {
+              const success = await this.databaseService.removeFromCart(item.cart_id);
+              if (success) {
+                await this.loadCart();
+                this.showToast('Item removed from cart');
+              }
+            } catch (error) {
+              console.error('Error removing item:', error);
+              this.showToast('Error removing item', 'danger');
             }
           }
         }
@@ -81,7 +131,9 @@ export class CartPage implements OnInit {
   }
 
   getTotal(): number {
-    return this.cartService.getCartTotal();
+    return this.cartItems.reduce((total, item) => {
+      return total + (item.product.price * item.quantity);
+    }, 0);
   }
 
   async checkout() {
@@ -109,6 +161,34 @@ export class CartPage implements OnInit {
     };
 
     this.router.navigate(['/checkout'], navigationExtras);
+  }
+
+  async clearCart() {
+    const alert = await this.alertController.create({
+      header: 'Clear Cart',
+      message: 'Remove all items from cart?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: 'Clear',
+          handler: async () => {
+            try {
+              await this.databaseService.clearCart();
+              await this.loadCart();
+              this.showToast('Cart cleared');
+            } catch (error) {
+              console.error('Error clearing cart:', error);
+              this.showToast('Error clearing cart', 'danger');
+            }
+          }
+        }
+      ]
+    });
+
+    await alert.present();
   }
 
   async showToast(message: string, color: string = 'success') {

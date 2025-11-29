@@ -37,7 +37,7 @@ export class SigninPage {
 
     try {
       await this.authService.signInWithEmail(this.email, this.password);
-      await this.showAlert('Success', 'Login successful!');
+      await this.showAlert('Login successful!', 'Welcome to TatakPH');
       this.router.navigate(['/home']);
     } catch (error: any) {
       let msg = 'Login failed';

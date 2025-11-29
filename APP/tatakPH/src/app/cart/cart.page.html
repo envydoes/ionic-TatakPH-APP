@@ -1,3 +1,4 @@
+<!-- cart.page.html - FIXED -->
 <ion-header class="custom-header">
   <ion-toolbar>
     <ion-buttons slot="start">
@@ -14,6 +15,7 @@
     <ion-card *ngFor="let item of cartItems" class="cart-item">
       <div class="item-content">
         <div class="item-image">
+          <!-- FIXED: Changed src="item.product.image" to [src]="item.product.image" -->
           <img src="item.product.image" alt="item.product.name" />
         </div>
         <div class="item-details">

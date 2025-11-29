@@ -13,8 +13,6 @@
 
   <div *ngIf="!isLoading">
     <div class="products-header">
-      <h1 class="products-title">PRODUCTS</h1>
-
       <!-- Search Bar -->
       <div class="search-container">
         <ion-searchbar 
@@ -30,7 +28,7 @@
 
     <!-- Featured Product -->
     <div class="featured-section" *ngIf="featuredProduct && showFeatured">
-      <h2 class="featured-title">⭐ FEATURED PRODUCT ⭐</h2>
+      <h2 class="featured-title"> FEATURED PRODUCT </h2>
       <ion-card class="featured-card">
         <img src="featuredProduct.image" alt="featuredProduct.name" class="featured-image" />
         <ion-card-content>
