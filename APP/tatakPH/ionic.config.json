@@ -1,0 +1,7 @@
+{
+  "name": "tatakPH",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

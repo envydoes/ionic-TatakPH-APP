@@ -1,0 +1,59 @@
+<ion-content class="signin-content">
+  <div class="signin-container">
+    <h1 class="title">SIGN IN</h1>
+
+    <div class="logo-container">
+      <div class="logo-circle">
+        <ion-icon name="car-outline" class="logo-icon"></ion-icon>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="input-group">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="email" type="email" placeholder="E-mail" class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="password" type="password" placeholder="Password" class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="remember-me">
+        <ion-checkbox [(ngModel)]="rememberMe"></ion-checkbox>
+        <label>remember me</label>
+      </div>
+
+      <ion-button expand="block" class="signin-btn" (click)="signIn()">
+        Sign in
+      </ion-button>
+
+      <p class="forgot-password" (click)="forgotPassword()">Forgot password?</p>
+
+      <p class="signup-text">
+        Don't you have an account?
+        <span class="signup-link" (click)="goToSignup()">SIGN UP</span>
+      </p>
+    </div>
+
+    <div class="social-signin">
+      <ion-button expand="block" class="social-btn facebook" (click)="signInWithFacebook()">
+        <ion-icon name="logo-facebook"></ion-icon>
+        Sign in with Facebook
+      </ion-button>
+
+      <ion-button expand="block" class="social-btn google" (click)="signInWithGoogle()">
+        <ion-icon name="logo-google"></ion-icon>
+        Sign in with Google
+      </ion-button>
+
+      <ion-button expand="block" class="social-btn instagram" (click)="signInWithInstagram()">
+  <ion-icon name="logo-instagram"></ion-icon>
+  Sign in with Instagram
+</ion-button>
+
+    </div>
+  </div>
+</ion-content>

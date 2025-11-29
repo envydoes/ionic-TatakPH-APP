@@ -1,0 +1,65 @@
+<ion-content class="signup-content">
+  <div class="signup-container">
+    <h1 class="title">Create an account</h1>
+
+    <div class="logo-container">
+      <div class="logo-square">
+        <div class="pattern"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="input-group">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="firstName" placeholder="First Name" class="custom-input" type="text"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="lastName" placeholder="Last Name" class="custom-input" type="text"></ion-input>
+      </div>
+
+      <div class="input-group date-group">
+        <ion-icon name="calendar-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="birthMonth" placeholder="mm" class="date-input" type="number" min="1"
+          max="12"></ion-input>
+        <span class="separator">/</span>
+        <ion-input [(ngModel)]="birthDay" placeholder="dd" class="date-input" type="number" min="1"
+          max="31"></ion-input>
+        <span class="separator">/</span>
+        <ion-input [(ngModel)]="birthYear" placeholder="yyyy" class="date-input year" type="number" min="1900"
+          max="2025"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="email" type="email" placeholder="E-mail" class="custom-input"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="password" type="password" placeholder="Password" class="custom-input"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="confirmPassword" type="password" placeholder="Confirm Password"
+          class="custom-input"></ion-input>
+      </div>
+
+      <div class="terms">
+        <ion-checkbox [(ngModel)]="agreeToTerms"></ion-checkbox>
+        <label>I agree to the Terms and Conditions</label>
+      </div>
+
+      <ion-button expand="block" class="join-btn" (click)="joinNow()">
+        Join now
+      </ion-button>
+
+      <p class="signin-text">
+        Already have an account?
+        <span class="signin-link" (click)="goToSignin()">SIGN IN</span>
+      </p>
+    </div>
+  </div>
+</ion-content>

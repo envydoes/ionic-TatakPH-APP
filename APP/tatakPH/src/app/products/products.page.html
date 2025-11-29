@@ -1,0 +1,158 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">PRODUCTS</ion-title>
+  </ion-toolbar>
+</ion-header>-->
+
+<ion-content class="products-content-bg">
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading products...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <div class="products-header">
+      <h1 class="products-title">PRODUCTS</h1>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <ion-searchbar 
+          [(ngModel)]="searchQuery" 
+          (ionInput)="onSearchChange()" 
+          placeholder="Search products..."
+          class="custom-searchbar" 
+          [animated]="true" 
+          [showCancelButton]="'focus'">
+        </ion-searchbar>
+      </div>
+    </div>
+
+    <!-- Featured Product -->
+    <div class="featured-section" *ngIf="featuredProduct && showFeatured">
+      <h2 class="featured-title">⭐ FEATURED PRODUCT ⭐</h2>
+      <ion-card class="featured-card">
+        <img src="featuredProduct.image" alt="featuredProduct.name" class="featured-image" />
+        <ion-card-content>
+          <h3 class="featured-name">{{ featuredProduct.name }}</h3>
+          <p class="featured-price">₱{{ featuredProduct.price | number:'1.2-2' }}</p>
+          <div class="featured-info">
+            <span class="featured-rating">⭐ {{ featuredProduct.rating }}</span>
+            <span class="featured-sold">{{ featuredProduct.sold }} sold</span>
+          </div>
+          <p class="featured-description">{{ featuredProduct.description }}</p>
+          
+          <!-- Stock Info -->
+          <p class="featured-stock" *ngIf="featuredProduct.stock > 0">
+            {{ featuredProduct.stock }} in stock
+          </p>
+          <p class="featured-stock out-of-stock" *ngIf="featuredProduct.stock <= 0">
+            Out of Stock
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <ion-button 
+              class="icon-btn cart-btn" 
+              (click)="addToCart(featuredProduct)" 
+              [disabled]="featuredProduct.stock <= 0">
+              <ion-icon name="cart-outline"></ion-icon>
+              <span>Add to Cart</span>
+            </ion-button>
+            <ion-button 
+              class="icon-btn buy-btn" 
+              (click)="buyNow(featuredProduct)" 
+              [disabled]="featuredProduct.stock <= 0">
+              <ion-icon name="cash-outline"></ion-icon>
+              <span>Buy Now</span>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- No Results Message -->
+    <div class="no-results" *ngIf="filteredProducts.length === 0 && !isLoading">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No products found</p>
+      <ion-button fill="outline" (click)="searchQuery = ''; onSearchChange()">
+        Clear Search
+      </ion-button>
+    </div>
+
+    <!-- All Products Grid -->
+    <ion-grid *ngIf="filteredProducts.length > 0">
+      <ion-row>
+        <ion-col size="6" size-md="4" size-lg="3" *ngFor="let product of filteredProducts">
+          <ion-card class="product-card">
+            <img src="product.image" alt="product.name" class="product-image" />
+            <ion-card-content>
+              <h3 class="product-name">{{ product.name }}</h3>
+              <p class="product-price">₱{{ product.price | number:'1.2-2' }}</p>
+              <div class="product-info">
+                <span class="product-rating">⭐ {{ product.rating }}</span>
+                <span class="product-sold">{{ product.sold }} sold</span>
+              </div>
+              <p class="product-description">{{ product.description }}</p>
+
+              <!-- Stock Info -->
+              <p class="stock-info" *ngIf="product.stock > 0">
+                {{ product.stock }} in stock
+              </p>
+              <p class="stock-info out-of-stock" *ngIf="product.stock <= 0">
+                Out of Stock
+              </p>
+
+              <!-- Action buttons -->
+              <div class="action-buttons">
+                <ion-button 
+                  class="icon-btn cart-btn" 
+                  (click)="addToCart(product)"
+                  [disabled]="product.stock <= 0"
+                  size="small">
+                  <ion-icon name="cart-outline"></ion-icon>
+                </ion-button>
+                <ion-button 
+                  class="icon-btn buy-btn" 
+                  (click)="buyNow(product)"
+                  [disabled]="product.stock <= 0"
+                  size="small">
+                  <ion-icon name="cash-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
+
+<ion-footer class="custom-footer">
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="2.4" class="tab-button" (click)="navigateTo('home')">
+          <ion-icon name="home-outline"></ion-icon>
+          <ion-label>Home</ion-label>
+        </ion-col>
+        <ion-col size="2.4" class="tab-button active" (click)="navigateTo('products')">
+          <ion-icon name="cube"></ion-icon>
+          <ion-label>Product</ion-label>
+        </ion-col>
+        <ion-col size="2.4" class="tab-button" (click)="navigateTo('cart')">
+          <ion-icon name="cart-outline"></ion-icon>
+          <ion-label>Cart</ion-label>
+        </ion-col>
+        <ion-col size="2.4" class="tab-button" (click)="navigateTo('notification')">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <ion-label>Notification</ion-label>
+        </ion-col>
+        <ion-col size="2.4" class="tab-button" (click)="navigateTo('profile')">
+          <ion-icon name="person-outline"></ion-icon>
+          <ion-label>Me</ion-label>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

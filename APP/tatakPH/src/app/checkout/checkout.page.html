@@ -1,0 +1,244 @@
+<!-- checkout.page.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">CHECKOUT</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="checkout-content">
+  <div class="checkout-container">
+    
+    <!-- Order Summary -->
+    <ion-card class="summary-card">
+      <ion-card-header>
+        <ion-card-title>Order Summary</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="order-items">
+          <div class="order-item" *ngFor="let item of orderItems">
+            <img src="item.product.image" alt="item.product.name" class="item-image">
+            <div class="item-details">
+              <h3>{{ item.product.name }}</h3>
+              <p class="item-price">₱{{ item.product.price | number:'1.2-2' }}</p>
+              <p class="item-quantity">Qty: {{ item.quantity }}</p>
+            </div>
+            <div class="item-total">
+              <p>₱{{ (item.product.price * item.quantity) | number:'1.2-2' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-breakdown">
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span>₱{{ getSubtotal() | number:'1.2-2' }}</span>
+          </div>
+          <div class="price-row">
+            <span>Shipping Fee</span>
+            <span>₱{{ shippingFee | number:'1.2-2' }}</span>
+          </div>
+          <div class="price-row total">
+            <span>Total</span>
+            <span>₱{{ getTotal() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Buyer Information -->
+    <ion-card class="buyer-info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline"></ion-icon>
+          Buyer Information
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label position="stacked">Full Name *</ion-label>
+          <ion-input 
+            [(ngModel)]="buyerName" 
+            placeholder="Enter your full name"
+            type="text"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Phone Number *</ion-label>
+          <ion-input 
+            [(ngModel)]="buyerPhone" 
+            placeholder="09XX XXX XXXX"
+            type="tel"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Email (Optional)</ion-label>
+          <ion-input 
+            [(ngModel)]="buyerEmail" 
+            placeholder="your.email@example.com"
+            type="email">
+          </ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Shipping Address -->
+    <ion-card class="address-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="location-outline"></ion-icon>
+          Shipping Address
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label position="stacked">Street Address *</ion-label>
+          <ion-input 
+            [(ngModel)]="street" 
+            placeholder="House/Building No., Street Name"
+            type="text"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Barangay *</ion-label>
+          <ion-input 
+            [(ngModel)]="barangay" 
+            placeholder="Enter barangay"
+            type="text"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">City/Municipality *</ion-label>
+          <ion-input 
+            [(ngModel)]="city" 
+            placeholder="Enter city"
+            type="text"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Province *</ion-label>
+          <ion-input 
+            [(ngModel)]="province" 
+            placeholder="Enter province"
+            type="text"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Zip Code *</ion-label>
+          <ion-input 
+            [(ngModel)]="zipcode" 
+            placeholder="XXXX"
+            type="text"
+            maxlength="4"
+            required>
+          </ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Payment Method -->
+    <ion-card class="payment-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="card-outline"></ion-icon>
+          Payment Method
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-radio-group [(ngModel)]="selectedPayment">
+          <ion-item lines="none">
+            <ion-radio slot="start" value="COD"></ion-radio>
+            <ion-label>
+              <h3>Cash on Delivery (COD)</h3>
+              <p>Pay when you receive your order</p>
+            </ion-label>
+            <ion-icon name="cash-outline" slot="end"></ion-icon>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-radio slot="start" value="GCash"></ion-radio>
+            <ion-label>
+              <h3>GCash</h3>
+              <p>Digital wallet payment</p>
+            </ion-label>
+            <ion-icon name="wallet-outline" slot="end" color="primary"></ion-icon>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-radio slot="start" value="PayMaya"></ion-radio>
+            <ion-label>
+              <h3>PayMaya</h3>
+              <p>Digital wallet payment</p>
+            </ion-label>
+            <ion-icon name="wallet-outline" slot="end" color="success"></ion-icon>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-radio slot="start" value="Bank Transfer"></ion-radio>
+            <ion-label>
+              <h3>Bank Transfer</h3>
+              <p>Direct bank payment</p>
+            </ion-label>
+            <ion-icon name="business-outline" slot="end" color="tertiary"></ion-icon>
+          </ion-item>
+        </ion-radio-group>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Order Notes -->
+    <ion-card class="notes-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="create-outline"></ion-icon>
+          Order Notes (Optional)
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-textarea
+          [(ngModel)]="orderNotes"
+          placeholder="Add any special instructions for your order..."
+          rows="4"
+          maxlength="500">
+        </ion-textarea>
+        <p class="char-count">{{ orderNotes.length }}/500</p>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="checkout-footer">
+    <div class="footer-content">
+      <div class="total-section">
+        <span class="total-label">Total Amount</span>
+        <span class="total-amount">₱{{ getTotal() | number:'1.2-2' }}</span>
+      </div>
+      <ion-button 
+        expand="block" 
+        size="large"
+        class="place-order-btn"
+        [disabled]="!canPlaceOrder()"
+        (click)="placeOrder()">
+        <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+        Place Order
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
